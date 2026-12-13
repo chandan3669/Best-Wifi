@@ -68,11 +68,9 @@ import com.signalspot.app.ui.screens.PermissionsScreen
 import com.signalspot.app.ui.screens.ScanScreen
 import com.signalspot.app.ui.screens.SpeedScreen
 import com.signalspot.app.ui.theme.AccentCyan
-import com.signalspot.app.ui.theme.BgDeep
 import com.signalspot.app.ui.theme.BgSurface
 import com.signalspot.app.ui.theme.GlassBorder
 import com.signalspot.app.ui.theme.SignalSpotTheme
-import com.signalspot.app.ui.theme.TextPrimary
 import com.signalspot.app.ui.theme.TextSecondary
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -223,7 +221,9 @@ private fun SignalSpotApp() {
         val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
         val mainHandler = Handler(Looper.getMainLooper())
         val callback = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            object : ConnectivityManager.NetworkCallback(FLAG_INCLUDE_LOCATION_INFO) {
+            object : ConnectivityManager.NetworkCallback(
+                ConnectivityManager.NetworkCallback.FLAG_INCLUDE_LOCATION_INFO
+            ) {
                 override fun onAvailable(network: Network) {
                     mainHandler.post { refreshNetworkData() }
                 }
